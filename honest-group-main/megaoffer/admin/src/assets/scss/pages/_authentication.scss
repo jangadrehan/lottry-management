@@ -1,0 +1,305 @@
+.auth-page-wrapper {
+  .auth-page-content {
+    padding-bottom: $footer-height;
+    position: relative;
+    z-index: 2;
+    width: 100%;
+  }
+  .footer {
+    left: 0;
+    background-color: transparent;
+    color: #475569;
+  }
+}
+
+.auth-one-bg-position {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  height: 380px;
+
+  @media (max-width: 575.98px) {
+    height: 280px;
+  }
+}
+
+.auth-one-bg {
+  background-color: #f7f5f0;
+  background-position: center;
+  background-size: cover;
+
+  .bg-overlay {
+    background:
+      radial-gradient(
+        circle at 20% 80%,
+        rgba(180, 170, 155, 0.45) 0%,
+        transparent 50%
+      ),
+      radial-gradient(
+        circle at 80% 20%,
+        rgba(200, 193, 180, 0.35) 0%,
+        transparent 50%
+      ),
+      linear-gradient(135deg, #ede8e0 0%, #f7f5f0 50%, #eee9e1 100%);
+    opacity: 1;
+  }
+}
+
+.shape {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  left: 0;
+  z-index: 1;
+  pointer-events: none;
+
+  > svg {
+    width: 100%;
+    height: auto;
+    fill: var(--#{$prefix}body-bg);
+  }
+}
+
+// Auth card — clean white with warm shadow
+.auth-page-content .card {
+  border: none;
+  border-radius: 16px;
+  box-shadow:
+    0 2px 8px rgba(51, 65, 85, 0.06),
+    0 12px 40px rgba(51, 65, 85, 0.1);
+
+  .card-body {
+    background: #ffffff;
+    border-radius: 16px;
+  }
+}
+
+// Heading & subtext
+.auth-page-content {
+  h5.text-primary {
+    color: #1e293b !important;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+  }
+
+  p.text-muted {
+    color: #64748b !important;
+    font-size: 0.875rem;
+  }
+}
+
+// Form labels
+.auth-page-content label {
+  color: #334155;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  margin-bottom: 6px;
+}
+
+// Inputs
+.auth-page-content .form-control {
+  background: #f8f7f4;
+  border: 1.5px solid #e2ddd6;
+  border-radius: 8px;
+  color: #1e293b;
+  font-size: 0.9rem;
+  padding: 10px 14px;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+
+  &::placeholder {
+    color: #94a3b8;
+  }
+
+  &:focus {
+    background: #ffffff;
+    border-color: #334155;
+    box-shadow: 0 0 0 3px rgba(51, 65, 85, 0.08);
+    color: #1e293b;
+  }
+
+  &.is-invalid {
+    border-color: #dc2626;
+    background: #fff8f8;
+  }
+}
+
+// Sign In button
+.auth-page-content .btn-success {
+  background: #334155;
+  border-color: #334155;
+  border-radius: 8px;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.9rem;
+  letter-spacing: 0.3px;
+  padding: 11px;
+  transition:
+    background 0.2s,
+    transform 0.15s,
+    box-shadow 0.2s;
+
+  &:hover {
+    background: #1e293b;
+    border-color: #1e293b;
+    box-shadow: 0 4px 16px rgba(51, 65, 85, 0.25);
+    transform: translateY(-1px);
+  }
+
+  &:active {
+    transform: translateY(0);
+    box-shadow: none;
+  }
+
+  &:disabled {
+    background: #94a3b8;
+    border-color: #94a3b8;
+  }
+}
+
+// Back to Login link
+.auth-page-content .btn-link {
+  color: #64748b !important;
+  font-size: 0.85rem;
+  text-decoration: none;
+
+  &:hover {
+    color: #334155 !important;
+  }
+}
+
+// Alert — error
+.auth-page-content .alert-danger {
+  background: #fff4f4;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  color: #991b1b;
+  font-size: 0.85rem;
+}
+
+// Alert — warning (attempts)
+.auth-page-content .alert-warning {
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  border-radius: 8px;
+  color: #92400e;
+  font-size: 0.85rem;
+}
+
+// Password show/hide eye button
+.auth-page-content .btn-link.position-absolute {
+  color: #94a3b8;
+  padding: 8px 12px;
+
+  &:hover {
+    color: #475569;
+  }
+}
+
+// OTP input boxes
+.auth-page-content input[id^="google-otp-box-"] {
+  border-radius: 8px !important;
+  font-family: "Courier New", monospace;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s !important;
+
+  &:focus {
+    border-color: #334155 !important;
+    box-shadow: 0 0 0 3px rgba(51, 65, 85, 0.1) !important;
+    outline: none;
+  }
+}
+
+// 2FA setup box
+.auth-page-content .p-3[style*="background"] {
+  background: #f8f7f4 !important;
+  border: 1px solid #e8e3db !important;
+  border-radius: 10px !important;
+
+  ol li {
+    color: #475569;
+  }
+
+  code {
+    color: #334155;
+    font-size: 11px;
+    letter-spacing: 1px;
+  }
+
+  .btn-outline-secondary {
+    border-color: #cbd5e1;
+    color: #475569;
+    font-size: 11px;
+
+    &:hover {
+      background: #f1f5f9;
+      border-color: #94a3b8;
+    }
+  }
+}
+
+// Footer text
+.auth-page-wrapper .footer {
+  color: #94a3b8;
+  font-size: 0.8rem;
+}
+
+// Password validation hints
+#password-contain {
+  display: none;
+
+  p {
+    padding-left: 13px;
+
+    &.valid {
+      color: #3d6b40;
+
+      &::before {
+        position: relative;
+        left: -8px;
+        content: "✔";
+      }
+    }
+
+    &.invalid {
+      color: #dc2626;
+
+      &::before {
+        position: relative;
+        left: -8px;
+        content: "✖";
+      }
+    }
+  }
+}
+
+// Signin divider
+.signin-other-title {
+  position: relative;
+
+  &:after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 1px;
+    left: 0;
+    right: 0;
+    border-top: 1px dashed #e2ddd6;
+    top: 10px;
+  }
+
+  .title {
+    display: inline-block;
+    position: relative;
+    z-index: 9;
+    background-color: var(--#{$prefix}secondary-bg);
+    padding: 2px 16px;
+    color: #94a3b8 !important;
+    font-size: 0.8rem;
+  }
+}

@@ -1,0 +1,462 @@
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;700;900&family=Rajdhani:wght@600;700&display=swap");
+
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding: 100px 0 60px;
+
+  // ── Background ──
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+
+    .bg-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(245, 166, 35, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(245, 166, 35, 0.04) 1px, transparent 1px);
+      background-size: 50px 50px;
+    }
+
+    .bg-orb-1 {
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      top: -100px;
+      left: -100px;
+      background: radial-gradient(
+        circle,
+        rgba(245, 166, 35, 0.12) 0%,
+        transparent 70%
+      );
+      border-radius: 50%;
+    }
+
+    .bg-orb-2 {
+      position: absolute;
+      width: 400px;
+      height: 400px;
+      bottom: -80px;
+      right: 10%;
+      background: radial-gradient(
+        circle,
+        rgba(138, 43, 226, 0.1) 0%,
+        transparent 70%
+      );
+      border-radius: 50%;
+    }
+
+    .bg-orb-3 {
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(
+        circle,
+        rgba(0, 229, 255, 0.05) 0%,
+        transparent 70%
+      );
+      border-radius: 50%;
+    }
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  // ── Hero Grid ──
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: center;
+    margin-bottom: 48px;
+
+    @media (max-width: 900px) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  // ── Left: Content ──
+  .hero-content {
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(245, 166, 35, 0.1);
+      border: 1px solid rgba(245, 166, 35, 0.3);
+      padding: 6px 16px;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      color: #f5a623;
+      font-family: "Rajdhani", sans-serif;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      margin-bottom: 20px;
+
+      .badge-dot {
+        width: 8px;
+        height: 8px;
+        background: #4caf50;
+        border-radius: 50%;
+        animation: pulse 2s infinite;
+      }
+    }
+
+    .hero-title {
+      margin-bottom: 16px;
+
+      .title-main {
+        display: block;
+        font-family: "Noto Sans Gujarati", sans-serif;
+        font-size: clamp(2.2rem, 5vw, 3.5rem);
+        font-weight: 900;
+        background: linear-gradient(135deg, #f5a623, #ffd700);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        line-height: 1.1;
+      }
+
+      .title-sub {
+        display: block;
+        font-family: "Rajdhani", sans-serif;
+        font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+        font-weight: 600;
+        color: rgba(255, 255, 255, 0.7);
+        letter-spacing: 0.05em;
+        margin-top: 4px;
+      }
+    }
+
+    .hero-tagline {
+      font-size: 1rem;
+      color: rgba(255, 255, 255, 0.6);
+      font-style: italic;
+      margin-bottom: 8px;
+      line-height: 1.6;
+    }
+
+    .hero-desc {
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.5);
+      margin-bottom: 28px;
+      line-height: 1.6;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+
+      .btn-primary {
+        padding: 12px 28px;
+        background: linear-gradient(135deg, #f5a623, #e8960f);
+        color: #1a1a1a;
+        border: none;
+        border-radius: 8px;
+        font-weight: 700;
+        font-size: 0.95rem;
+        cursor: pointer;
+        transition: all 0.2s;
+        font-family: "Noto Sans Gujarati", sans-serif;
+
+        &:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 8px 20px rgba(245, 166, 35, 0.4);
+        }
+      }
+
+      .btn-secondary {
+        padding: 12px 28px;
+        background: transparent;
+        color: #f5a623;
+        border: 1.5px solid rgba(245, 166, 35, 0.5);
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 0.95rem;
+        cursor: pointer;
+        transition: all 0.2s;
+        font-family: "Noto Sans Gujarati", sans-serif;
+
+        &:hover {
+          background: rgba(245, 166, 35, 0.08);
+          border-color: #f5a623;
+          transform: translateY(-2px);
+        }
+      }
+    }
+  }
+
+  // ── Right: Image Slider ──
+  .hero-visual {
+    .hero-slider {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4/3;
+      border-radius: 20px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+
+      // ── Slides ──
+      .slider-track {
+        position: relative;
+        width: 100%;
+        height: 100%;
+      }
+
+      .slide {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        transition:
+          opacity 0.6s ease,
+          transform 0.6s ease;
+        transform: scale(1.03);
+
+        img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          display: block;
+        }
+
+        // Gradient overlay on image
+        &::after {
+          content: "";
+          position: absolute;
+          inset: 0;
+          background: linear-gradient(
+            to bottom,
+            transparent 50%,
+            rgba(0, 0, 0, 0.75) 100%
+          );
+        }
+
+        .slide-caption {
+          position: absolute;
+          bottom: 56px;
+          left: 16px;
+          right: 16px;
+          z-index: 2;
+          color: #fff;
+          font-family: "Noto Sans Gujarati", sans-serif;
+          font-size: 1rem;
+          font-weight: 700;
+          text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+        }
+
+        &.active {
+          opacity: 1;
+          transform: scale(1);
+          z-index: 1;
+        }
+
+        &.prev {
+          opacity: 0;
+          transform: scale(0.97);
+        }
+      }
+
+      // ── Fallback when no images ──
+      .slide img[src="/images/slide1.jpg"],
+      .slide img[src="/images/slide2.jpg"],
+      .slide img[src="/images/slide3.jpg"] {
+        background: linear-gradient(135deg, #1a1a2e, #2d1b4e);
+      }
+
+      // ── Arrow Buttons ──
+      .slider-arrow {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 10;
+        width: 36px;
+        height: 36px;
+        background: rgba(0, 0, 0, 0.5);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-radius: 50%;
+        color: #fff;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.2s;
+        backdrop-filter: blur(4px);
+
+        svg {
+          width: 16px;
+          height: 16px;
+        }
+
+        &:hover {
+          background: rgba(245, 166, 35, 0.7);
+          border-color: #f5a623;
+          transform: translateY(-50%) scale(1.1);
+        }
+
+        &.slider-prev {
+          left: 12px;
+        }
+        &.slider-next {
+          right: 12px;
+        }
+      }
+
+      // ── Dots ──
+      .slider-dots {
+        position: absolute;
+        bottom: 14px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 10;
+        display: flex;
+        gap: 7px;
+
+        .dot {
+          width: 8px;
+          height: 8px;
+          border-radius: 50%;
+          background: rgba(255, 255, 255, 0.35);
+          border: none;
+          cursor: pointer;
+          transition: all 0.3s;
+          padding: 0;
+
+          &.active {
+            background: #f5a623;
+            width: 22px;
+            border-radius: 4px;
+          }
+        }
+      }
+
+      // ── Prize Overlay Card ──
+      .prize-overlay {
+        position: absolute;
+        top: 16px;
+        right: 16px;
+        z-index: 10;
+        background: rgba(0, 0, 0, 0.65);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(245, 166, 35, 0.4);
+        border-radius: 14px;
+        padding: 12px 16px;
+        text-align: center;
+        min-width: 100px;
+
+        .prize-overlay-icon {
+          font-size: 1.6rem;
+          display: block;
+          margin-bottom: 4px;
+          filter: drop-shadow(0 2px 6px rgba(245, 166, 35, 0.6));
+        }
+
+        .prize-overlay-amount {
+          font-family: "Rajdhani", sans-serif;
+          font-size: 1.1rem;
+          font-weight: 700;
+          color: #f5a623;
+          line-height: 1;
+        }
+
+        .prize-overlay-label {
+          font-size: 0.65rem;
+          color: rgba(255, 255, 255, 0.55);
+          margin-top: 2px;
+          font-family: "Rajdhani", sans-serif;
+          letter-spacing: 0.05em;
+        }
+      }
+    }
+  }
+
+  // ── Stats Row ──
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+
+    @media (max-width: 700px) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .stat-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 14px;
+      padding: 20px 16px;
+      text-align: center;
+      transition: all 0.2s;
+
+      &:hover {
+        background: rgba(245, 166, 35, 0.05);
+        border-color: rgba(245, 166, 35, 0.2);
+        transform: translateY(-3px);
+      }
+
+      .stat-icon {
+        font-size: 1.4rem;
+        margin-bottom: 8px;
+        display: block;
+      }
+
+      .stat-value {
+        font-family: "Rajdhani", sans-serif;
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #f5a623;
+        line-height: 1;
+      }
+
+      .stat-label {
+        font-size: 0.75rem;
+        color: rgba(255, 255, 255, 0.45);
+        margin-top: 4px;
+        font-family: "Rajdhani", sans-serif;
+        letter-spacing: 0.03em;
+      }
+    }
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(0.85);
+  }
+}
+
+// ── Responsive ──
+@media (max-width: 900px) {
+  .hero {
+    padding: 80px 0 40px;
+
+    .hero-grid {
+      gap: 32px;
+    }
+
+    .hero-visual .hero-slider {
+      aspect-ratio: 16/9;
+    }
+  }
+}

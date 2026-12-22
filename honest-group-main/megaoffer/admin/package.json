@@ -1,0 +1,116 @@
+{
+  "name": "velzon-ts",
+  "version": "4.3.1",
+  "private": true,
+  "homepage": "/admin",
+  "dependencies": {
+    "@ckeditor/ckeditor5-build-classic": "^41.4.2",
+    "@ckeditor/ckeditor5-react": "^11.0.1",
+    "@dnd-kit/core": "^6.3.1",
+    "@dnd-kit/sortable": "^10.0.0",
+    "@dnd-kit/utilities": "^3.2.2",
+    "@reduxjs/toolkit": "^2.12.0",
+    "@south-paw/react-vector-maps": "^3.2.0",
+    "@tanstack/match-sorter-utils": "^8.19.4",
+    "@tanstack/react-table": "^8.20.5",
+    "@types/feather-icons": "^4.29.4",
+    "@types/jest": "^29.5.13",
+    "@types/node": "^22.7.5",
+    "@types/prismjs": "^1.26.4",
+    "@types/react": "^19.0.11",
+    "@types/react-csv": "^1.1.10",
+    "@types/react-dom": "^19.0.4",
+    "@types/react-flatpickr": "^3.8.11",
+    "@types/react-table": "^7.7.20",
+    "aos": "^2.3.4",
+    "axios": "^1.16.1",
+    "axios-mock-adapter": "^2.1.0",
+    "bootstrap": "5.3.7",
+    "cleave.js": "^1.6.0",
+    "feather-icons-react": "^0.7.0",
+    "file-saver": "^2.0.5",
+    "firebase": "^10.14.1",
+    "formik": "^2.4.6",
+    "gsap": "^3.15.0",
+    "html2canvas": "^1.4.1",
+    "i18next": "^23.16.8",
+    "i18next-browser-languagedetector": "^8.2.1",
+    "i18next-http-backend": "^4.0.0",
+    "jspdf": "^4.1.0",
+    "jspdf-autotable": "^5.0.7",
+    "moment": "^2.30.1",
+    "pdf-lib": "^1.17.1",
+    "prismjs": "^1.29.0",
+    "prop-types": "^15.8.1",
+    "react": "19.1.0",
+    "react-color": "^2.19.3",
+    "react-countup": "^6.5.3",
+    "react-csv": "^2.2.2",
+    "react-dom": "19.1.0",
+    "react-flatpickr": "^3.10.13",
+    "react-i18next": "^15.7.4",
+    "react-redux": "^9.3.0",
+    "react-responsive-carousel": "^3.2.23",
+    "react-router-dom": "^6.27.0",
+    "react-scripts": "^5.0.1",
+    "react-scrollspy": "^3.4.3",
+    "react-select": "^5.8.1",
+    "react-table": "^7.8.0",
+    "react-toaster": "^0.0.3",
+    "react-toastify": "^11.0.5",
+    "reactstrap": "^9.2.3",
+    "recharts": "^3.8.1",
+    "redux": "^5.0.1",
+    "reselect": "^5.1.1",
+    "sass": "1.77.6",
+    "simplebar-react": "^3.2.6",
+    "swiper": "^11.2.10",
+    "typescript": "^5.3.3",
+    "web-vitals": "^4.2.3",
+    "xlsx": "^0.18.5",
+    "yup": "^1.4.0"
+  },
+  "scripts": {
+    "start": "react-scripts start",
+    "dev": "react-scripts start",
+    "build": "react-scripts build",
+    "test": "react-scripts test",
+    "eject": "react-scripts eject"
+  },
+  "eslintConfig": {
+    "extends": [
+      "react-app"
+    ]
+  },
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  },
+  "overrides": {
+    "typescript": "^5.3.3",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "@types/react": "^19.0.11",
+    "@types/react-dom": "^19.0.4"
+  },
+  "resolutions": {
+    "autoprefixer": "10.4.5"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "5.16.5",
+    "@testing-library/react": "13.4.0",
+    "@testing-library/user-event": "13.5.0",
+    "@types/feather-icons": "^4.29.4",
+    "@types/file-saver": "^2.0.7",
+    "@types/lodash": "^4.17.20",
+    "@types/prop-types": "^15.7.15"
+  }
+}

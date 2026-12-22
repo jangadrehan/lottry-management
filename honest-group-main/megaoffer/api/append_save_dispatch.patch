@@ -1,0 +1,25 @@
+--- app/Http/Controllers/Api/WinnerController.php
++++ app/Http/Controllers/Api/WinnerController.php
+@@ -794,4 +794,22 @@
+ //             'unmatched' => $unmatched,
+ //         ]);
+ //     }
++
++    public function saveDispatch(Request $request)
++    {
++        $request->validate([
++            'dispatches' => 'required|array',
++            'dispatches.*.prize_id' => 'required|exists:winners,id',
++            'dispatches.*.dispatch_bill_no' => 'nullable|string',
++            'dispatches.*.dispatch_modify_total' => 'required|integer',
++            'dispatches.*.dispatch_sent' => 'required|integer',
++        ]);
++
++        foreach ($request->dispatches as $dispatch) {
++            $winner = Winner::find($dispatch['prize_id']);
++            $winner->update($dispatch);
++        }
++
++        return response()->json(['message' => 'Dispatch entries saved successfully']);
++    }
+ }

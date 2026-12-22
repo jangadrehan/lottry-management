@@ -1,0 +1,12 @@
+--- routes/api.php
++++ routes/api.php
+@@ -210,6 +210,9 @@
+     Route::post('/winners/auto-save', [WinnerController::class, 'autoSaveSingle']);
+     Route::get('/winners/verify-ticket', [WinnerController::class, 'verifyTicket']);
+     Route::get('/winners/debug-unmatched', [WinnerController::class, 'debugUnmatched']);
++    Route::post('/winners/save-dispatch', [WinnerController::class, 'saveDispatch']);
++    Route::get('/sub-agent-dispatches', [App\Http\Controllers\Api\SubAgentDispatchController::class, 'index']);
++    Route::post('/sub-agent-dispatches/save', [App\Http\Controllers\Api\SubAgentDispatchController::class, 'store']);
+ 
+     // ✅ FIX: Prize Declarations Post route properly secured
+     Route::post('/prize-declarations', [PrizeDeclarationController::class, 'store']);

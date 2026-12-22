@@ -1,0 +1,410 @@
+.page-wrapper {
+  min-height: 100vh;
+  padding-top: 80px;
+}
+
+// Results / Check page
+.results-page {
+  min-height: 100vh;
+  padding: 6rem 1rem 3rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  .page-title {
+    font-family: 'Noto Sans Gujarati', sans-serif;
+    font-size: clamp(1.5rem, 4vw, 2.2rem);
+    font-weight: 700;
+    background: linear-gradient(135deg, #ff6b35, #ffd700, #00e5ff, #d500f9);
+    background-size: 300% 300%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: gradientShift 3s ease infinite;
+    text-align: center;
+    margin-bottom: 2.5rem;
+  }
+
+  .result-card {
+    width: 100%;
+    max-width: 480px;
+    background: rgba(26, 26, 26, 0.9);
+    border: 1px solid rgba(245, 166, 35, 0.2);
+    border-radius: 20px;
+    padding: 2rem;
+    backdrop-filter: blur(10px);
+
+    .form-group {
+      margin-bottom: 1rem;
+
+      label {
+        display: block;
+        font-size: 0.8rem;
+        color: #888;
+        font-family: 'Noto Sans Gujarati', 'Rajdhani', sans-serif;
+        margin-bottom: 0.4rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+
+      select, input {
+        width: 100%;
+        padding: 0.7rem 1rem;
+        background: rgba(245, 166, 35, 0.08);
+        border: 1px solid rgba(245, 166, 35, 0.25);
+        border-radius: 10px;
+        color: #fff;
+        font-size: 0.9rem;
+        font-family: 'Noto Sans Gujarati', 'Rajdhani', sans-serif;
+        transition: all 0.2s ease;
+        appearance: none;
+        -webkit-appearance: none;
+
+        option {
+          background: #1a1a1a;
+          color: #fff;
+        }
+
+        &:focus {
+          outline: none;
+          border-color: #f5a623;
+          box-shadow: 0 0 0 3px rgba(245, 166, 35, 0.1);
+        }
+
+        &::placeholder { color: #555; }
+      }
+
+      .select-wrapper {
+        position: relative;
+
+        &::after {
+          content: '▼';
+          position: absolute;
+          right: 1rem;
+          top: 50%;
+          transform: translateY(-50%);
+          color: #f5a623;
+          font-size: 0.7rem;
+          pointer-events: none;
+        }
+      }
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 0.85rem;
+      background: linear-gradient(135deg, #d500f9, #9c00b5);
+      border-radius: 10px;
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 700;
+      font-family: 'Noto Sans Gujarati', 'Rajdhani', sans-serif;
+      transition: all 0.3s ease;
+      margin-top: 0.5rem;
+      position: relative;
+      overflow: hidden;
+
+      &::before {
+        content: '';
+        position: absolute;
+        top: 0; left: -100%;
+        width: 100%; height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+        transition: left 0.5s ease;
+      }
+
+      &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(213, 0, 249, 0.4);
+        &::before { left: 100%; }
+      }
+    }
+
+    .result-message {
+      margin-top: 1.5rem;
+      padding: 1rem;
+      border-radius: 10px;
+      text-align: center;
+      font-family: 'Noto Sans Gujarati', 'Rajdhani', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+
+      &.error {
+        background: rgba(255, 23, 68, 0.1);
+        border: 1px solid rgba(255, 23, 68, 0.3);
+        color: #ff1744;
+      }
+
+      &.success {
+        background: rgba(0, 255, 136, 0.1);
+        border: 1px solid rgba(0, 255, 136, 0.3);
+        color: #00ff88;
+      }
+
+      &.info {
+        background: rgba(245, 166, 35, 0.08);
+        border: 1px solid rgba(245, 166, 35, 0.2);
+        color: #f5a623;
+      }
+    }
+  }
+
+  .result-tabs {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+    width: 100%;
+    max-width: 480px;
+
+    .tab-btn {
+      flex: 1;
+      padding: 0.6rem;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      font-family: 'Noto Sans Gujarati', 'Rajdhani', sans-serif;
+      border: 1px solid rgba(245, 166, 35, 0.2);
+      color: #888;
+      background: rgba(26,26,26,0.8);
+      transition: all 0.2s ease;
+      cursor: pointer;
+
+      &.active {
+        background: rgba(245, 166, 35, 0.15);
+        border-color: #f5a623;
+        color: #f5a623;
+      }
+
+      &:hover:not(.active) {
+        border-color: rgba(245,166,35,0.3);
+        color: #ccc;
+      }
+    }
+  }
+}
+
+// Login page
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6rem 1rem 3rem;
+
+  .login-card {
+    width: 100%;
+    max-width: 420px;
+    background: rgba(26, 26, 26, 0.9);
+    border: 1px solid rgba(245, 166, 35, 0.2);
+    border-radius: 24px;
+    padding: 2.5rem;
+    backdrop-filter: blur(10px);
+
+    .login-logo {
+      text-align: center;
+      margin-bottom: 2rem;
+
+      .logo-circle {
+        width: 70px;
+        height: 70px;
+        background: linear-gradient(135deg, #f5a623, #ffd700);
+        border-radius: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2rem;
+        margin: 0 auto 1rem;
+        box-shadow: 0 8px 25px rgba(245, 166, 35, 0.35);
+        animation: pulseGlow 3s ease infinite;
+      }
+
+      h1 {
+        font-size: 1.5rem;
+        font-weight: 700;
+        font-family: 'Noto Sans Gujarati', sans-serif;
+        color: #f5a623;
+      }
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+
+      label {
+        display: block;
+        font-size: 0.8rem;
+        color: #888;
+        font-family: 'Noto Sans Gujarati', 'Rajdhani', sans-serif;
+        margin-bottom: 0.4rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+
+      input {
+        width: 100%;
+        padding: 0.75rem 1rem;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 10px;
+        color: #fff;
+        font-size: 0.9rem;
+        font-family: 'Exo 2', sans-serif;
+        transition: all 0.2s ease;
+
+        &:focus {
+          outline: none;
+          border-color: #f5a623;
+          box-shadow: 0 0 0 3px rgba(245, 166, 35, 0.1);
+          background: rgba(245, 166, 35, 0.04);
+        }
+
+        &::placeholder { color: #444; }
+      }
+    }
+
+    .login-btn {
+      width: 100%;
+      padding: 0.85rem;
+      background: linear-gradient(135deg, #f5a623, #ffd700);
+      border-radius: 10px;
+      color: #000;
+      font-size: 1rem;
+      font-weight: 700;
+      font-family: 'Noto Sans Gujarati', 'Rajdhani', sans-serif;
+      transition: all 0.3s ease;
+      margin-top: 0.5rem;
+
+      &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(245, 166, 35, 0.5);
+      }
+    }
+
+    .login-footer {
+      text-align: center;
+      margin-top: 1.5rem;
+      font-size: 0.85rem;
+      color: #666;
+      font-family: 'Noto Sans Gujarati', 'Exo 2', sans-serif;
+
+      button {
+        color: #f5a623;
+        font-weight: 600;
+        margin-left: 0.25rem;
+        background: none;
+        cursor: pointer;
+        font-family: 'Noto Sans Gujarati', 'Rajdhani', sans-serif;
+
+        &:hover { text-decoration: underline; }
+      }
+    }
+  }
+}
+
+// Contact page
+.contact-page {
+  padding: 6rem 1rem 3rem;
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    max-width: 900px;
+    margin: 0 auto;
+
+    @media (min-width: 768px) {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .contact-info-card {
+      background: rgba(26,26,26,0.8);
+      border: 1px solid rgba(245,166,35,0.15);
+      border-radius: 16px;
+      padding: 2rem;
+
+      h3 {
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: #f5a623;
+        font-family: 'Noto Sans Gujarati', 'Rajdhani', sans-serif;
+        margin-bottom: 1.5rem;
+      }
+
+      .info-item {
+        display: flex;
+        gap: 0.75rem;
+        margin-bottom: 1.25rem;
+        align-items: flex-start;
+
+        .info-icon {
+          font-size: 1.2rem;
+          flex-shrink: 0;
+          margin-top: 2px;
+        }
+
+        .info-content {
+          .info-label {
+            font-size: 0.7rem;
+            color: #888;
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.2rem;
+          }
+          .info-value {
+            font-size: 0.9rem;
+            color: #ddd;
+            font-family: 'Noto Sans Gujarati', 'Exo 2', sans-serif;
+            line-height: 1.5;
+          }
+        }
+      }
+    }
+
+    .whatsapp-card {
+      background: linear-gradient(135deg, rgba(37,211,102,0.1), rgba(26,26,26,0.9));
+      border: 1px solid rgba(37,211,102,0.2);
+      border-radius: 16px;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 1rem;
+
+      .wa-icon { font-size: 4rem; animation: float 3s ease-in-out infinite; }
+
+      h3 {
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: #25d366;
+        font-family: 'Noto Sans Gujarati', 'Rajdhani', sans-serif;
+      }
+
+      p {
+        font-size: 0.85rem;
+        color: #888;
+        font-family: 'Noto Sans Gujarati', 'Exo 2', sans-serif;
+      }
+
+      a {
+        padding: 0.75rem 2rem;
+        background: #25d366;
+        border-radius: 10px;
+        color: #000;
+        font-weight: 700;
+        font-size: 0.9rem;
+        font-family: 'Rajdhani', sans-serif;
+        transition: all 0.3s ease;
+
+        &:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 8px 25px rgba(37,211,102,0.4);
+        }
+      }
+    }
+  }
+}

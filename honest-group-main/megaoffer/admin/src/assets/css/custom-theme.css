@@ -1,0 +1,340 @@
+/* ================================================================
+   CUSTOM THEME — GLOBAL LIGHT & DARK MODE SIDEBAR
+   File: src/assets/css/custom-theme.css
+   Import karo: src/index.tsx  ya  src/App.tsx ke top mein
+   import "./assets/css/custom-theme.css";
+   ================================================================ */
+
+/* ──────────────────────────────────────────────
+   LIGHT MODE CSS VARIABLES
+   Trigger: default / [data-layout-mode="light"]
+   ────────────────────────────────────────────── */
+:root,
+[data-layout-mode="light"],
+[data-bs-theme="light"] {
+  --sidebar-bg:                  #f7f5f0;
+  --sidebar-border:              #e8e3db;
+  --sidebar-shadow:              2px 0 12px rgba(51, 65, 85, 0.06);
+
+  --sidebar-logo-bg:             #ffffff;
+  --sidebar-logo-border:         #e8e3db;
+
+  --sidebar-nav-text:            #64748b;
+  --sidebar-nav-text-hover:      #1e293b;
+  --sidebar-nav-text-active:     #1e293b;
+
+  --sidebar-nav-icon:            #94a3b8;
+  --sidebar-nav-icon-hover:      #334155;
+  --sidebar-nav-icon-active:     #334155;
+
+  --sidebar-nav-bg-hover:        rgba(51, 65, 85, 0.05);
+  --sidebar-nav-bg-active:       rgba(51, 65, 85, 0.08);
+
+  --sidebar-title-color:         #94a3b8;
+
+  --sidebar-bullet:              #cbd5e1;
+  --sidebar-bullet-active:       #334155;
+
+  --sidebar-collapse-arrow:      #94a3b8;
+  --sidebar-collapse-arrow-open: #334155;
+
+  --sidebar-scrollbar:           rgba(51, 65, 85, 0.15);
+
+  --sidebar-submenu-bg:          #f7f5f0;
+
+  --sidebar-user-bg:             #f1ede6;
+  --sidebar-user-border:         #e2ddd6;
+  --sidebar-user-bg-hover:       #ede8e0;
+  --sidebar-user-border-hover:   #c9c3bb;
+  --sidebar-user-name:           #1e293b;
+  --sidebar-user-role:           #64748b;
+  --sidebar-user-avatar-border:  #e2ddd6;
+
+  --sidebar-dropdown-bg:         #ffffff;
+  --sidebar-dropdown-border:     #e8e3db;
+  --sidebar-dropdown-shadow:     0 10px 28px rgba(51, 65, 85, 0.12);
+  --sidebar-dropdown-item:       #334155;
+  --sidebar-dropdown-item-hover-bg: #f8f7f4;
+  --sidebar-dropdown-item-hover:    #1e293b;
+  --sidebar-dropdown-divider:    #e8e3db;
+}
+
+/* ──────────────────────────────────────────────
+   DARK MODE CSS VARIABLES
+   Trigger: [data-layout-mode="dark"]
+            ya [data-bs-theme="dark"]
+   ────────────────────────────────────────────── */
+[data-layout-mode="dark"],
+[data-bs-theme="dark"] {
+  --sidebar-bg:                  #1e2330;
+  --sidebar-border:              #2d3348;
+  --sidebar-shadow:              2px 0 12px rgba(0, 0, 0, 0.25);
+
+  --sidebar-logo-bg:             #181d2a;
+  --sidebar-logo-border:         #2d3348;
+
+  --sidebar-nav-text:            #8b95b0;
+  --sidebar-nav-text-hover:      #e2e8f0;
+  --sidebar-nav-text-active:     #f1f5f9;
+
+  --sidebar-nav-icon:            #5a6480;
+  --sidebar-nav-icon-hover:      #94a3b8;
+  --sidebar-nav-icon-active:     #cbd5e1;
+
+  --sidebar-nav-bg-hover:        rgba(255, 255, 255, 0.06);
+  --sidebar-nav-bg-active:       rgba(255, 255, 255, 0.10);
+
+  --sidebar-title-color:         #4a5568;
+
+  --sidebar-bullet:              #3d4663;
+  --sidebar-bullet-active:       #94a3b8;
+
+  --sidebar-collapse-arrow:      #4a5568;
+  --sidebar-collapse-arrow-open: #94a3b8;
+
+  --sidebar-scrollbar:           rgba(255, 255, 255, 0.1);
+
+  --sidebar-submenu-bg:          #1e2330;
+
+  --sidebar-user-bg:             #252b3d;
+  --sidebar-user-border:         #2d3348;
+  --sidebar-user-bg-hover:       #2d3448;
+  --sidebar-user-border-hover:   #3d4663;
+  --sidebar-user-name:           #e2e8f0;
+  --sidebar-user-role:           #8b95b0;
+  --sidebar-user-avatar-border:  #3d4663;
+
+  --sidebar-dropdown-bg:         #252b3d;
+  --sidebar-dropdown-border:     #2d3348;
+  --sidebar-dropdown-shadow:     0 10px 28px rgba(0, 0, 0, 0.35);
+  --sidebar-dropdown-item:       #cbd5e1;
+  --sidebar-dropdown-item-hover-bg: #2d3448;
+  --sidebar-dropdown-item-hover:    #f1f5f9;
+  --sidebar-dropdown-divider:    #2d3348;
+}
+
+/* ================================================================
+   GLOBAL SIDEBAR STYLES — CSS Variables use karte hain
+   Yeh automatically light/dark switch karega
+   ================================================================ */
+
+/* ── Sidebar background ── */
+.app-menu.navbar-menu,
+[data-sidebar] .app-menu.navbar-menu,
+[data-layout-mode="dark"] .app-menu.navbar-menu,
+[data-layout-mode="light"] .app-menu.navbar-menu {
+  background:       var(--sidebar-bg) !important;
+  background-color: var(--sidebar-bg) !important;
+  border-right:     1px solid var(--sidebar-border) !important;
+  box-shadow:       var(--sidebar-shadow) !important;
+}
+
+/* SimpleBar inner wrappers */
+.app-menu .simplebar-content-wrapper,
+.app-menu .simplebar-mask,
+.app-menu .simplebar-offset,
+.app-menu #scrollbar,
+.app-menu .sidebar-background {
+  background:       var(--sidebar-bg) !important;
+  background-color: var(--sidebar-bg) !important;
+}
+
+/* ── Logo bar ── */
+.app-menu .navbar-brand-box,
+.app-menu .custom-sidebar-logo {
+  background:       var(--sidebar-logo-bg) !important;
+  background-color: var(--sidebar-logo-bg) !important;
+  border-bottom:    1px solid var(--sidebar-logo-border) !important;
+  display:          flex;
+  align-items:      center;
+  justify-content:  center;
+  padding:          0 16px;
+  height:           60px !important;
+  min-height:       unset;
+  max-height:       60px;
+  overflow:         hidden;
+}
+
+/* Logo image */
+.sidebar-logo-img {
+  max-height:   36px;
+  max-width:    100%;
+  object-fit:   contain;
+  display:      block;
+  transition:   opacity 0.25s ease-in;
+}
+
+/* Logo text */
+.sidebar-logo-text {
+  font-size:      16px;
+  font-weight:    700;
+  color:          var(--sidebar-user-name);
+  white-space:    nowrap;
+  overflow:       hidden;
+  text-overflow:  ellipsis;
+  max-width:      100%;
+  letter-spacing: 0.2px;
+}
+
+[data-sidebar-size="sm"]       .sidebar-logo-text,
+[data-sidebar-size="sm-hover"] .sidebar-logo-text { display: none; }
+[data-sidebar-size="sm"]       .sidebar-logo-img,
+[data-sidebar-size="sm-hover"] .sidebar-logo-img   { max-height: 32px; }
+
+/* ── Nav links ── */
+.app-menu .navbar-nav .nav-link {
+  color: var(--sidebar-nav-text) !important;
+  border-radius: 6px;
+}
+.app-menu .navbar-nav .nav-link:hover {
+  background-color: var(--sidebar-nav-bg-hover) !important;
+  color:            var(--sidebar-nav-text-hover) !important;
+}
+.app-menu .navbar-nav .nav-link.active,
+.app-menu .navbar-nav .active > .nav-link {
+  background-color: var(--sidebar-nav-bg-active) !important;
+  color:            var(--sidebar-nav-text-active) !important;
+}
+
+/* ── Nav icons ── */
+.app-menu .navbar-nav .nav-link i,
+.app-menu .navbar-nav .nav-link svg {
+  color: var(--sidebar-nav-icon) !important;
+}
+.app-menu .navbar-nav .nav-link:hover i,
+.app-menu .navbar-nav .nav-link:hover svg {
+  color: var(--sidebar-nav-icon-hover) !important;
+}
+.app-menu .navbar-nav .nav-link.active i,
+.app-menu .navbar-nav .nav-link.active svg {
+  color: var(--sidebar-nav-icon-active) !important;
+}
+
+/* ── Section titles ── */
+.app-menu .navbar-nav .nav-item.menu-title span {
+  color:          var(--sidebar-title-color) !important;
+  letter-spacing: 0.08em;
+  font-size:      10px;
+  font-weight:    700;
+  text-transform: uppercase;
+}
+
+/* ── Sub-item bullet dots ── */
+.app-menu .navbar-nav .nav-sm .nav-link::before {
+  background-color: var(--sidebar-bullet) !important;
+}
+.app-menu .navbar-nav .nav-sm .nav-link:hover::before,
+.app-menu .navbar-nav .nav-sm .nav-link.active::before {
+  background-color: var(--sidebar-bullet-active) !important;
+}
+
+/* ── Submenu / dropdown ── */
+.app-menu .navbar-nav .menu-dropdown,
+.app-menu .navbar-nav .menu-dropdown .nav-sm {
+  background-color: var(--sidebar-submenu-bg) !important;
+}
+
+/* ── Collapse arrow ── */
+.app-menu .navbar-nav .nav-link[data-bs-toggle="collapse"]:after {
+  color: var(--sidebar-collapse-arrow) !important;
+}
+.app-menu .navbar-nav .nav-link[aria-expanded="true"]:after {
+  color: var(--sidebar-collapse-arrow-open) !important;
+}
+
+/* ── Scrollbar ── */
+.app-menu .simplebar-scrollbar::before {
+  background: var(--sidebar-scrollbar) !important;
+}
+
+/* ── Hover toggle button ── */
+.app-menu .btn-vertical-sm-hover {
+  color: var(--sidebar-nav-icon) !important;
+}
+.app-menu .btn-vertical-sm-hover:hover {
+  color: var(--sidebar-nav-icon-hover) !important;
+}
+
+/* ── User card ── */
+.app-menu .sidebar-user {
+  background-color: var(--sidebar-user-bg) !important;
+  border:           1px solid var(--sidebar-user-border) !important;
+  border-radius:    8px !important;
+  transition:       background 0.15s, border-color 0.15s;
+}
+.app-menu .sidebar-user:hover {
+  background-color: var(--sidebar-user-bg-hover) !important;
+  border-color:     var(--sidebar-user-border-hover) !important;
+}
+.app-menu .sidebar-user .btn {
+  background: transparent !important;
+  border:     none !important;
+  box-shadow: none !important;
+}
+
+/* User name & role */
+.sidebar-user-info .user-name {
+  font-size:      13px;
+  font-weight:    600;
+  color:          var(--sidebar-user-name);
+  white-space:    nowrap;
+  overflow:       hidden;
+  text-overflow:  ellipsis;
+  max-width:      120px;
+  display:        block;
+}
+.sidebar-user-info .user-role {
+  font-size:   11px;
+  color:       var(--sidebar-user-role);
+  white-space: nowrap;
+  display:     block;
+}
+
+/* User avatar */
+.sidebar-user-avatar {
+  width:        32px;
+  height:       32px;
+  border-radius: 8px;
+  object-fit:   cover;
+  flex-shrink:  0;
+  border:       1.5px solid var(--sidebar-user-avatar-border);
+}
+
+[data-sidebar-size="sm"]       .sidebar-user-info,
+[data-sidebar-size="sm-hover"] .sidebar-user-info { display: none !important; }
+
+/* ── User dropdown menu ── */
+.app-menu .sidebar-user .dropdown-menu {
+  background-color: var(--sidebar-dropdown-bg) !important;
+  border:           1px solid var(--sidebar-dropdown-border) !important;
+  box-shadow:       var(--sidebar-dropdown-shadow) !important;
+  border-radius:    8px !important;
+}
+.app-menu .sidebar-user .dropdown-item {
+  color:      var(--sidebar-dropdown-item) !important;
+  font-size:  13px;
+  transition: background 0.12s, color 0.12s;
+}
+.app-menu .sidebar-user .dropdown-item:hover {
+  background-color: var(--sidebar-dropdown-item-hover-bg) !important;
+  color:            var(--sidebar-dropdown-item-hover) !important;
+}
+.app-menu .sidebar-user .dropdown-item.text-danger {
+  color: #dc2626 !important;
+}
+.app-menu .sidebar-user .dropdown-item.text-danger:hover {
+  background-color: var(--sidebar-user-bg-hover) !important;
+}
+.app-menu .sidebar-user .dropdown-divider {
+  border-color: var(--sidebar-dropdown-divider) !important;
+}
+
+/* ── Responsive ── */
+@media (max-width: 991px) {
+  .custom-sidebar-logo { height: 60px; padding: 10px; }
+  .sidebar-logo-img    { max-height: 48px; }
+}
+@media (max-width: 768px) {
+  .sidebar-logo-img  { max-height: 42px; }
+  .sidebar-logo-text { font-size: 14px; }
+}

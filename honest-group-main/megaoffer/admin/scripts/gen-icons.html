@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<body>
+<h2>Right-click each image and "Save Image As" to the admin/public folder</h2>
+<h3>192x192 (save as icon-192.png)</h3>
+<canvas id="c192" width="192" height="192"></canvas>
+<h3>512x512 (save as icon-512.png)</h3>
+<canvas id="c512" width="512" height="512"></canvas>
+<script>
+function draw(id, size) {
+  const c = document.getElementById(id);
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#1a202c';
+  ctx.fillRect(0, 0, size, size);
+  ctx.fillStyle = '#ffffff';
+  ctx.font = `bold ${Math.round(size * 0.23)}px Arial`;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('SN', size / 2, size * 0.38);
+  ctx.fillStyle = '#25a0e2';
+  ctx.font = `bold ${Math.round(size * 0.14)}px Arial`;
+  ctx.fillText('HighWay', size / 2, size * 0.62);
+}
+draw('c192', 192);
+draw('c512', 512);
+
+// Auto-download
+['c192','c512'].forEach(id => {
+  const c = document.getElementById(id);
+  const size = id === 'c192' ? 192 : 512;
+  const a = document.createElement('a');
+  a.download = `icon-${size}.png`;
+  a.href = c.toDataURL('image/png');
+  a.click();
+});
+</script>
+</body>
+</html>

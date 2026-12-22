@@ -1,0 +1,55 @@
+# =====================================================================
+# 1. DISABLE WAF / MODSECURITY (Prevents 403 Forbidden Errors)
+# =====================================================================
+<IfModule mod_security.c>
+    SecFilterEngine Off
+    SecFilterScanPOST Off
+</IfModule>
+RewriteEngine On
+RewriteBase /
+DirectoryIndex honest-front/dist/index.html
+# =====================================================================
+# 2. SUPER FAST LARAVEL API ROUTING (For Fast CRUD Performance)
+# =====================================================================
+RewriteRule ^api/(.*)$ megaoffer/api/public/index.php [L,NC]
+RewriteRule ^sanctum/(.*)$ megaoffer/api/public/index.php [L,NC]
+# =====================================================================
+# 3. LARAVEL PUBLIC ASSETS (Storage, Images, Build)
+# =====================================================================
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^build/(.*)$ megaoffer/api/public/build/$1 [L,NC]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^images/(.*)$ megaoffer/api/public/images/$1 [L,NC]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^storage/(.*)$ megaoffer/api/public/storage/$1 [L,NC]
+# =====================================================================
+# 4. HONEST-FRONT ASSETS
+# =====================================================================
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^assets/(.*)$ honest-front/dist/assets/$1 [L,NC]
+# =====================================================================
+# 5. ADMIN REACT APP
+# =====================================================================
+RewriteRule ^admin/assets/(.*)$ admin/build/assets/$1 [L,NC]
+RewriteRule ^admin/static/(.*)$ admin/build/static/$1 [L,NC]
+RewriteRule ^admin/(manifest\.json|robots\.txt|favicon\.ico|asset-manifest\.json|logo192\.png|logo512\.png|logo\.svg)$ admin/build/$1 [L,NC]
+RewriteCond %{REQUEST_URI} ^/admin [NC]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^admin(.*)$ admin/build/index.html [L,NC]
+# =====================================================================
+# 6. HONEST-FRONT SPA FALLBACK (Main Website)
+# =====================================================================
+RewriteCond %{REQUEST_URI} !^/admin [NC]
+RewriteCond %{REQUEST_URI} !^/api [NC]
+RewriteCond %{REQUEST_URI} !^/sanctum [NC]
+RewriteCond %{REQUEST_URI} !^/storage [NC]
+RewriteCond %{REQUEST_URI} !^/build [NC]
+RewriteCond %{REQUEST_URI} !^/images [NC]
+RewriteCond %{REQUEST_URI} !^/assets [NC]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ honest-front/dist/index.html [L]

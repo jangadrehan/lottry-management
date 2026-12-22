@@ -1,0 +1,17 @@
+{
+  "visitWebsite": "વેબસાઇટની મુલાકાત લો",
+  "searchPlaceholder": "શોધો ...",
+  "good_morning": "સુપ્રભાત, {{name}}!",
+  "good_afternoon": "શુભ બપોર, {{name}}!",
+  "good_evening": "શુભ સાંજ, {{name}}!",
+  "profile": "પ્રોફાઇલ",
+  "logout": "લૉગઆઉટ",
+  "welcome": "સ્વાગત છે {{name}}!",
+  "role_admin": "એડમિન",
+  "role_super_admin": "સુપર એડમિન",
+  "role_staff": "સ્ટાફ",
+  "role_management": "મેનેજમેન્ટ",
+  "role_field_master": "ફિલ્ડ માસ્ટર",
+  "role_main_agent": "મુખ્ય એજન્ટ",
+  "role_sub_agent": "સબ એજન્ટ"
+}

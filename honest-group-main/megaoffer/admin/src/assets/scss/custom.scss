@@ -1,0 +1,90 @@
+/*
+Template Name: Velzon - Admin & Dashboard Template
+Author: Themesbrand
+Website: https://themesbrand.com/
+Contact: support@themesbrand.com
+File: Custom Css File
+*/
+.dashboard-card {
+  transition: all 0.25s ease;
+  // cursor: pointer;
+}
+
+.dashboard-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+}
+.menu-link {
+  position: relative;
+}
+
+.menu-arrow {
+  margin-left: auto;
+  transition: transform 0.25s ease;
+  font-size: 16px;
+  opacity: 0.7;
+}
+
+.menu-link[aria-expanded="true"] .menu-arrow {
+  transform: rotate(90deg);
+}
+
+
+.badge-soft-success {
+  background-color: rgba(10, 179, 156, 0.15);
+  color: #0ab39c;
+}
+.badge-soft-danger {
+  background-color: rgba(240, 101, 72, 0.15);
+  color: #f06548;
+}
+.badge-soft-info {
+  background-color: rgba(41, 156, 219, 0.15);
+  color: #299cdb;
+}
+
+
+// ── BLACK SIDEBAR OVERRIDE ──
+:root,
+[data-layout="vertical"],
+[data-layout="vertical"][data-sidebar="dark"],
+[data-layout="vertical"][data-sidebar="light"] {
+  --vz-vertical-menu-bg: #0d0d0d;
+  --vz-vertical-menu-item-color: rgba(255, 255, 255, 0.5);
+  --vz-vertical-menu-item-hover-color: #ffffff;
+  --vz-vertical-menu-item-active-color: #ffffff;
+  --vz-vertical-menu-sub-item-color: rgba(255, 255, 255, 0.4);
+  --vz-vertical-menu-sub-item-hover-color: #ffffff;
+  --vz-vertical-menu-title-color: rgba(255, 255, 255, 0.2);
+  --vz-vertical-menu-border: rgba(255, 255, 255, 0.06);
+}
+
+.app-menu.navbar-menu,
+div.app-menu.navbar-menu {
+  background: #0d0d0d !important;
+  background-color: #0d0d0d !important;
+}
+
+.app-menu .simplebar-content-wrapper,
+.app-menu .simplebar-mask,
+.app-menu .simplebar-offset,
+.app-menu #scrollbar,
+.app-menu .sidebar-background {
+  background: #0d0d0d !important;
+  background-color: #0d0d0d !important;
+}
+
+.app-menu .navbar-brand-box {
+  background: #050505 !important;
+  background-color: #050505 !important;
+}
+
+// ── FINAL SIDEBAR OVERRIDE (must be at end) ──
+// Yeh tab bhi kaam karega jab theme variable override kare
+.navbar-menu {
+  background: #0d0d0d !important;
+}
+
+[data-sidebar-size="sm"] .navbar-brand-box {
+  background-color: #050505 !important;
+}

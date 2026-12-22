@@ -1,0 +1,264 @@
+/* ─── THEME VARIABLES (fallbacks) ───────────────────────────────────────── */
+:root {
+  --navy: #1a1a2e;
+  --gold: #c5a059;
+  --gold-pale: #f9f3e8;
+  --gold-light: #e8d5b5;
+  --off-white: #faf9f7;
+  --white: #ffffff;
+  --gray-100: #eceae6;
+  --gray-300: #d6d3cd;
+  --gray-600: #6b6560;
+  --gray-800: #3d3a36;
+  --shadow-sm: 0 2px 8px rgba(26, 26, 46, 0.04);
+  --shadow-md: 0 8px 24px rgba(26, 26, 46, 0.08);
+  --shadow-lg: 0 18px 48px rgba(26, 26, 46, 0.12);
+  --shadow-gold: 0 8px 24px rgba(197, 160, 89, 0.15);
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --ff-display: "Playfair Display", "Georgia", serif;
+  --ff-body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --trans: 0.3s ease;
+}
+
+/* ─── PAGE WRAPPER ──────────────────────────────────────────────────────── */
+.facilities-page {
+  background: var(--off-white);
+  font-family: var(--ff-body);
+  color: var(--gray-800);
+  overflow-x: hidden;
+}
+
+/* ─── HERO / BREADCRUMB ───────────────────────────────────────────────── */
+.facilities-hero {
+  background: linear-gradient(135deg, var(--navy) 0%, #252542 100%);
+  padding: 4rem 1.5rem 3.5rem;
+  text-align: center;
+  position: relative;
+}
+
+.facilities-hero::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 3px;
+  background: var(--gold);
+  border-radius: 2px;
+}
+
+.facilities-hero-inner {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.facilities-hero-title {
+  font-family: var(--ff-display);
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-weight: 700;
+  color: var(--white);
+  margin: 0 0 1rem;
+  letter-spacing: -0.5px;
+}
+
+.facilities-breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.breadcrumb-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+  transition: color var(--trans);
+}
+
+.breadcrumb-link:hover {
+  color: var(--gold);
+}
+
+.breadcrumb-sep {
+  color: var(--gold);
+  opacity: 0.8;
+}
+
+.breadcrumb-current {
+  color: var(--gold);
+  font-weight: 600;
+}
+
+/* ─── INTRO PARAGRAPH ─────────────────────────────────────────────────── */
+.facilities-intro {
+  padding: 3rem 1.5rem;
+  background: var(--white);
+  border-bottom: 1px solid var(--gray-100);
+}
+
+.facilities-intro-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.facilities-intro p {
+  font-size: 1.05rem;
+  line-height: 1.85;
+  color: var(--gray-600);
+  margin: 0;
+}
+
+/* ─── SECTIONS ────────────────────────────────────────────────────────── */
+.facilities-section {
+  padding: 5rem 1.5rem;
+}
+
+.facilities-section--alt {
+  background: var(--white);
+  border-top: 1px solid var(--gray-100);
+  border-bottom: 1px solid var(--gray-100);
+}
+
+.facilities-section-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.facilities-section-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.facilities-section-title {
+  font-family: var(--ff-display);
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: 700;
+  color: var(--navy);
+  margin: 0 0 0.75rem;
+  letter-spacing: -0.3px;
+}
+
+.gold-text {
+  color: var(--gold);
+}
+
+.facilities-title-line {
+  width: 50px;
+  height: 3px;
+  background: var(--gold);
+  margin: 0 auto;
+  border-radius: 2px;
+}
+
+/* ─── GRIDS ───────────────────────────────────────────────────────────── */
+.facilities-grid {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.facilities-grid--4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.facilities-grid--3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+/* ─── CARDS ───────────────────────────────────────────────────────────── */
+.facility-card {
+  background: var(--white);
+  border: 1px solid var(--gray-100);
+  border-radius: var(--radius-lg);
+  padding: 2rem 1.5rem;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.35s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.facility-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-gold);
+  border-color: var(--gold-light);
+}
+
+.facility-card--compact {
+  padding: 1.75rem 1.25rem;
+}
+
+.facility-icon-wrap {
+  width: 64px;
+  height: 64px;
+  background: var(--gold-pale);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold);
+  flex-shrink: 0;
+  transition: all 0.35s ease;
+}
+
+.facility-card:hover .facility-icon-wrap {
+  background: var(--gold);
+  color: var(--white);
+  transform: scale(1.08);
+}
+
+.facility-card-title {
+  font-family: var(--ff-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin: 0;
+  line-height: 1.35;
+}
+
+.facility-card-desc {
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: var(--gray-600);
+  margin: 0;
+}
+
+/* ─── RESPONSIVE ──────────────────────────────────────────────────────── */
+@media (max-width: 992px) {
+  .facilities-grid--4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .facilities-grid--3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .facilities-section {
+    padding: 3.5rem 1.5rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .facilities-grid--4,
+  .facilities-grid--3 {
+    grid-template-columns: 1fr;
+  }
+  .facilities-hero {
+    padding: 3rem 1rem 2.5rem;
+  }
+  .facilities-intro {
+    padding: 2rem 1rem;
+  }
+  .facilities-section {
+    padding: 2.5rem 1rem;
+  }
+  .facility-card {
+    padding: 1.5rem 1.25rem;
+  }
+}

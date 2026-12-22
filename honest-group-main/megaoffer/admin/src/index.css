@@ -1,0 +1,141 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+code {
+  font-family:
+    source-code-pro, Menlo, Monaco, Consolas, "Courier New", monospace;
+}
+
+.page-content {
+  padding: calc(70px + 1.5rem) 1.5rem 60px 1.5rem;
+}
+
+/* .ck-editor__editable_inline {
+  min-height: 300px;
+} */
+
+/* ✅ Sare required labels ka * red */
+label .star {
+  color: red;
+}
+
+/* =========================
+   CKEditor TABLE STYLE (ADMIN editor + FRONTEND render)
+   ========================= */
+
+/* Shared wrapper targets */
+.cmsContent figure.table,
+.ck-content figure.table {
+  width: 100%;
+  margin: 20px 0;
+  overflow-x: auto;
+}
+
+/* TABLE BASE */
+.cmsContent figure.table table,
+.cmsContent table,
+.ck-content figure.table table,
+.ck-content table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid #d9dde3;
+  /* border-radius: 10px; */
+  overflow: hidden;
+  background: #ffffff;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+/* ================= HEADER (IF <thead> EXISTS) ================= */
+.cmsContent table thead th,
+.ck-content table thead th {
+  background: #290300;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 14px;
+  padding: 14px 16px;
+  text-align: left;
+  border-right: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.cmsContent table thead th:last-child,
+.ck-content table thead th:last-child {
+  border-right: none;
+}
+
+/* ================= HEADER (IF NO <thead>) ================= */
+/* CKEditor default tables usually don't create <thead> */
+.cmsContent table tbody tr:first-child td,
+.ck-content table tbody tr:first-child td {
+  background: #290300;
+  color: #ffffff;
+  font-weight: 600;
+  border-top: none;
+}
+
+.cmsContent table tbody tr:first-child td:not(:last-child),
+.ck-content table tbody tr:first-child td:not(:last-child) {
+  border-right: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* ================= TABLE CELLS ================= */
+.cmsContent table td,
+.cmsContent table th,
+.ck-content table td,
+.ck-content table th {
+  padding: 14px 16px;
+  font-size: 14px;
+  color: #222;
+  border-top: 1px solid #d9dde3;
+  border-right: 1px solid #d9dde3;
+}
+
+/* Remove last right border */
+.cmsContent table td:last-child,
+.cmsContent table th:last-child,
+.ck-content table td:last-child,
+.ck-content table th:last-child {
+  border-right: none;
+}
+
+/* ================= ROW EFFECTS ================= */
+.cmsContent table tbody tr:nth-child(even),
+.ck-content table tbody tr:nth-child(even) {
+  background: #fafafa;
+}
+
+.cmsContent table tbody tr:hover,
+.ck-content table tbody tr:hover {
+  background: #f3f3f3;
+  transition: background 0.2s ease;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 768px) {
+  .cmsContent table,
+  .ck-content table {
+    font-size: 13px;
+  }
+
+  .cmsContent table td,
+  .cmsContent table th,
+  .ck-content table td,
+  .ck-content table th {
+    padding: 10px 12px;
+  }
+}
+
+/* Fix invisible white text on hover for bg-body outline buttons */
+.btn-outline-secondary.bg-body:hover,
+.btn-outline-danger.bg-body:hover,
+.btn-outline-primary.bg-body:hover {
+  color: var(--bs-body-color) !important;
+  background-color: var(--bs-body-bg) !important;
+}

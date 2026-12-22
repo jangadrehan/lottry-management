@@ -1,0 +1,173 @@
+    const buildPrintPdfHtml = () => {
+        let tableHtml = "";
+        let sr = 0;
+        let totalTickets = 0;
+        let totalDeposit = 0;
+        let totalRemaining = 0;
+
+        filteredData.forEach(sa => {
+            const visibleEntries = isAllDraws
+                ? sa.entries
+                : sa.entries.filter(e => String(e.draw_number) === String(filters.draw_number));
+            if (visibleEntries.length === 0 && !isAllDraws) return;
+            sr++;
+            const dep = visibleEntries.reduce((s, e) => s + e.deposit, 0);
+            const rem = visibleEntries.length > 0 ? visibleEntries[visibleEntries.length - 1].remaining : 0;
+            const lastDate = visibleEntries.length > 0 && visibleEntries[visibleEntries.length - 1].payment_date
+                ? new Date(visibleEntries[visibleEntries.length - 1].payment_date!).toLocaleDateString("en-IN") : "";
+            totalTickets += sa.total_tickets;
+            totalDeposit += dep;
+            totalRemaining += Math.max(0, rem);
+
+            tableHtml += `<tr>
+                <td>${sr}</td>
+                <td style="text-align:left;">${sa.agent_code}${sa.agent_name !== "-" ? " - " + sa.agent_name : ""}</td>
+                <td style="text-align:left;">${sa.sub_agent_code}${sa.sub_agent_name !== "-" ? " - " + sa.sub_agent_name : ""}</td>
+                <td style="font-weight:bold;">${sa.total_tickets}</td>
+                <td style="color:#15803d; font-weight:bold;">₹${fmt(dep)}</td>
+                <td style="color:#b91c1c; font-weight:bold;">₹${fmt(Math.max(0, rem))}</td>
+                <td>${lastDate}</td>
+            </tr>`;
+        });
+
+        tableHtml += `<tr style="font-weight:bold; background-color:#f3f4f6;">
+            <td colspan="3" style="text-align:right; padding-right:10px;">કુલ ટિકિટ (Total Tickets)</td>
+            <td style="font-weight:bold;">${totalTickets}</td>
+            <td style="color:#15803d; font-weight:bold;">₹${fmt(totalDeposit)}</td>
+            <td style="color:#b91c1c; font-weight:bold;">₹${fmt(totalRemaining)}</td>
+            <td></td>
+        </tr>`;
+
+        return `<html><head><title>Ledger Report</title>
+            <style>
+                body { font-family: Arial, sans-serif; font-size: 8px; padding: 10px; }
+                h2 { text-align: center; margin: 3px 0; font-size: 12px; }
+                h3 { text-align: center; margin: 3px 0; font-size: 11px; }
+                h4 { text-align: center; margin: 3px 0; font-size: 10px; }
+                table { width: 100%; border-collapse: collapse; text-align: center; margin-top: 10px; }
+                th, td { border: 1px solid #999; padding: 3px 4px; font-size: 8px; }
+                th { background-color: #f3f4f6; font-weight: bold; }
+                tr:nth-child(even) { background-color: #fafafa; }
+                @media print { 
+                    body { padding: 0; }
+                    @page { margin: 10mm; }
+                }
+            </style></head><body>
+            <h2>ઓફર - ${activeScheme?.scheme_name || filters.scheme_id} <span style="color:#888;">(${drawLabel})</span></h2>
+            ${fmInfo ? `<h3>ફિલ્ડ માસ્ટર રિપોર્ટ: ${fmInfo}</h3>` : ""}
+            <h4>મેઈન એજન્ટ / સબ એજન્ટ — Ledger Report</h4>
+            <table>
+                <thead><tr>
+                    <th>Sr</th><th style="text-align:left;">મેઈન એજન્ટ (Main Agent)</th>
+                    <th style="text-align:left;">સબ એજન્ટ (Sub Agent)</th>
+                    <th>ટિકિટ (Tickets)</th><th>રકમ (Amount)</th><th>બાકી રકમ (Remaining)</th><th>Date</th>
+                </tr></thead>
+                <tbody>${tableHtml}</tbody>
+            </table>
+            <script>window.onload=function(){window.print();setTimeout(function(){window.close();},300);};</script>
+            </body></html>`;
+    };
+
+    const exportToPDF = async () => {
+        const toastId = toast.loading("Generating PDF... Please wait.");
+        const iframe = document.createElement("iframe");
+        iframe.style.cssText = "position:fixed;left:-9999px;width:800px;height:auto;";
+        document.body.appendChild(iframe);
+        const iframeDoc = iframe.contentDocument || iframe.contentWindow?.document;
+        if (!iframeDoc) { document.body.removeChild(iframe); return toast.error("PDF error"); }
+
+        try {
+            const pdf = new jsPDF("p", "mm", "a4");
+            const pageW = pdf.internal.pageSize.getWidth();
+            const margin = 10;
+            const pdfW = pageW - margin * 2;
+            const ROWS_PER_PAGE = 30;
+
+            const validRows: any[] = [];
+            filteredData.forEach(sa => {
+                const vis = isAllDraws ? sa.entries : sa.entries.filter(e => String(e.draw_number) === String(filters.draw_number));
+                if (vis.length > 0 || isAllDraws) validRows.push({ sa, vis });
+            });
+
+            const totalChunks = Math.ceil(validRows.length / ROWS_PER_PAGE) || 1;
+            let globalSr = 0;
+            let totalTickets = 0;
+            let totalDeposit = 0;
+            let totalRemaining = 0;
+
+            for (let i = 0; i < totalChunks; i++) {
+                const chunk = validRows.slice(i * ROWS_PER_PAGE, (i + 1) * ROWS_PER_PAGE);
+                let tableHtml = "";
+
+                chunk.forEach(({ sa, vis }) => {
+                    globalSr++;
+                    const dep = vis.reduce((s: number, e: any) => s + e.deposit, 0);
+                    const rem = vis.length > 0 ? vis[vis.length - 1].remaining : 0;
+                    const lastDate = vis.length > 0 && vis[vis.length - 1].payment_date
+                        ? new Date(vis[vis.length - 1].payment_date!).toLocaleDateString("en-IN") : "";
+                    totalTickets += sa.total_tickets;
+                    totalDeposit += dep;
+                    totalRemaining += Math.max(0, rem);
+
+                    tableHtml += `<tr>
+                        <td>${globalSr}</td>
+                        <td style="text-align:left;">${sa.agent_code}${sa.agent_name !== "-" ? " - " + sa.agent_name : ""}</td>
+                        <td style="text-align:left;">${sa.sub_agent_code}${sa.sub_agent_name !== "-" ? " - " + sa.sub_agent_name : ""}</td>
+                        <td style="font-weight:bold;">${sa.total_tickets}</td>
+                        <td style="color:#15803d; font-weight:bold;">₹${fmt(dep)}</td>
+                        <td style="color:#b91c1c; font-weight:bold;">₹${fmt(Math.max(0, rem))}</td>
+                        <td>${lastDate}</td>
+                    </tr>`;
+                });
+
+                if (i === totalChunks - 1) {
+                    tableHtml += `<tr style="font-weight:bold; background-color:#f3f4f6;">
+                        <td colspan="3" style="text-align:right; padding-right:10px;">કુલ ટિકિટ (Total Tickets)</td>
+                        <td style="font-weight:bold;">${totalTickets}</td>
+                        <td style="color:#15803d; font-weight:bold;">₹${fmt(totalDeposit)}</td>
+                        <td style="color:#b91c1c; font-weight:bold;">₹${fmt(totalRemaining)}</td>
+                        <td></td>
+                    </tr>`;
+                }
+
+                const htmlContent = `<html><head>
+                    <style>
+                        body { font-family: Arial, sans-serif; font-size: 11px; padding: 20px; }
+                        h2, h3, h4 { text-align: center; margin: 5px 0; }
+                        table { width: 100%; border-collapse: collapse; text-align: center; margin-top: 10px; }
+                        th, td { border: 1px solid #999; padding: 6px 8px; }
+                        th { background-color: #f3f4f6; font-weight: bold; }
+                        tr:nth-child(even) { background-color: #fafafa; }
+                    </style></head><body>
+                    <h2>ઓફર - ${activeScheme?.scheme_name || filters.scheme_id} <span style="color:#888;">(${drawLabel})</span></h2>
+                    ${fmInfo ? `<h3>ફિલ્ડ માસ્ટર રિપોર્ટ: ${fmInfo}</h3>` : ""}
+                    <h4>મેઈન એજન્ટ / સબ એજન્ટ — Ledger Report (Page ${i + 1}/${totalChunks})</h4>
+                    <table>
+                        <thead><tr>
+                            <th>Sr</th><th style="text-align:left;">મેઈન એજન્ટ (Main Agent)</th>
+                            <th style="text-align:left;">સબ એજન્ટ (Sub Agent)</th>
+                            <th>ટિકિટ (Tickets)</th><th>રકમ (Amount)</th><th>બાકી રકમ (Remaining)</th><th>Date</th>
+                        </tr></thead>
+                        <tbody>${tableHtml}</tbody>
+                    </table></body></html>`;
+
+                iframeDoc.open(); iframeDoc.write(htmlContent); iframeDoc.close();
+                await new Promise(r => setTimeout(r, 600)); // wait for render
+                const canvas = await html2canvas(iframeDoc.body, { scale: 2, useCORS: true, width: 780 });
+                const imgData = canvas.toDataURL("image/png");
+                const ratio = pdfW / canvas.width;
+                const pdfH = canvas.height * ratio;
+
+                if (i > 0) pdf.addPage();
+                pdf.addImage(imgData, "PNG", margin, 10, pdfW, pdfH);
+            }
+
+            pdf.save(`Ledger_Report_${drawLabel}.pdf`);
+            toast.update(toastId, { render: "PDF exported successfully", type: "success", isLoading: false, autoClose: 3000 });
+        } catch (e) {
+            console.error(e);
+            toast.update(toastId, { render: "PDF generation failed", type: "error", isLoading: false, autoClose: 3000 });
+        }
+        document.body.removeChild(iframe);
+    };
+

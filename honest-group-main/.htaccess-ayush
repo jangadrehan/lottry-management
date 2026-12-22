@@ -1,0 +1,52 @@
+RewriteEngine On
+RewriteBase /
+
+DirectoryIndex sn-hotel-front/dist/index.html
+
+# =========================================
+# LARAVEL PUBLIC ASSETS
+# =========================================
+
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^build/(.*)$ megaoffer/api/public/build/$1 [L,NC]
+
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^images/(.*)$ megaoffer/api/public/images/$1 [L,NC]
+
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^storage/(.*)$ megaoffer/api/public/storage/$1 [L,NC]
+
+# =========================================
+# SN-HOTEL-FRONT ASSETS
+# =========================================
+
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^assets/(.*)$ sn-hotel-front/dist/assets/$1 [L,NC]
+
+# =========================================
+# LARAVEL API  →  snhighwayfoodmall.in/api
+# =========================================
+
+RewriteCond %{REQUEST_URI} ^/api [NC,OR]
+RewriteCond %{REQUEST_URI} ^/sanctum [NC]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ megaoffer/api/public/index.php [L]
+
+# =========================================
+# SN-HOTEL-FRONT SPA FALLBACK
+# =========================================
+
+RewriteCond %{REQUEST_URI} !^/api [NC]
+RewriteCond %{REQUEST_URI} !^/sanctum [NC]
+RewriteCond %{REQUEST_URI} !^/storage [NC]
+RewriteCond %{REQUEST_URI} !^/build [NC]
+RewriteCond %{REQUEST_URI} !^/images [NC]
+RewriteCond %{REQUEST_URI} !^/assets [NC]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ sn-hotel-front/dist/index.html [L]
